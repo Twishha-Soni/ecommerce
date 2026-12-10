@@ -1,0 +1,16 @@
+package com.ecommerce.dto.request;
+
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.util.List;
+
+@Getter @Setter
+public class PlaceOrderRequest {
+
+    @NotNull(message = "Order items are required")
+    @Size(min = 1, message = "Order must contain at least one item")
+    private List<OrderItemRequest> items;
+}
